@@ -62,7 +62,7 @@
 Summary: The Kerberos network authentication system
 Name: krb5
 Version: %{krb5_version}
-Release: %{krb5_release}%{?dist}
+Release: %{krb5_release}.1%{?dist}
 
 # rharwood has trust path to signing key and verifies on check-in
 Source0: https://web.mit.edu/kerberos/dist/krb5/%{krb5_version_major_minor}/krb5-%{krb5_version}%{?krb5_pre_release}.tar.gz
@@ -105,6 +105,28 @@ Patch19: 0019-downstream-Allow-to-set-PAC-ticket-signature-as-opti.patch
 Patch20: 0020-downstream-Make-PKINIT-CMS-SHA-1-signature-verificat.patch
 Patch21: 0021-Enable-PKINIT-if-at-least-one-group-is-available.patch
 Patch22: 0025-Generate-and-verify-message-MACs-in-libkrad.patch
+# CVE-2024-26462 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/krb5/-/raw/bc14b7e62a6f18db344b2b316e3bd88fabceacc1/SOURCES/0021-Fix-leak-in-KDC-NDR-encoding.patch
+Patch23: krb5-1.20.1-CVE-2024-26462.patch
+# CVE-2026-112314 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/krb5/-/raw/254ea1e7ab0befc12417b5bb75baa23834075051/SOURCES/0081-Fix-leak-in-RPC-client-on-mismatched-ID.patch
+Patch24: krb5-1.20.1-CVE-2026-112314.patch
+# CVE-2026-112320 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/krb5/-/raw/254ea1e7ab0befc12417b5bb75baa23834075051/SOURCES/0077-Fix-RPC-leak-when-client-switches-from-RPCSEC_GSS.patch
+Patch25: krb5-1.20.1-CVE-2026-112320.patch
+# CVE-2026-112322, CVE-2026-112323 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/krb5/-/raw/254ea1e7ab0befc12417b5bb75baa23834075051/SOURCES/0075-Disable-GSSRPC-AUTH_GSSAPI-flavor-by-default.patch
+Patch26: krb5-1.20.1-CVE-2026-112322.patch
+# CVE-2026-119079 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/krb5/-/raw/254ea1e7ab0befc12417b5bb75baa23834075051/SOURCES/0088-Avoid-repeated-reallocation-when-decoding-ASN.1.patch
+Patch27: krb5-1.20.1-CVE-2026-119079.patch
+# CVE-2026-107364 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/krb5/-/raw/254ea1e7ab0befc12417b5bb75baa23834075051/SOURCES/0069-Prevent-KDC-read-overrun-in-ASN.1-decoder.patch
+Patch28: krb5-1.20.1-CVE-2026-107364.patch
+# CVE-2026-71199 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/krb5/-/raw/254ea1e7ab0befc12417b5bb75baa23834075051/SOURCES/0064-Check-for-keyed-checksums-in-CAMMAC-verifiers.patch
+Patch29: krb5-1.20.1-CVE-2026-71199.patch
+# CVE-2026-112321 - adapted from github.com: https://github.com/krb5/krb5/commit/89ea06778fe893a8fdad483f7716fe8309521603.patch (relative to the source it adds `+ xdr_free(xdr_authgssapi_init_arg, &call_arg);` in place of the source's `+ xdr_free((xdrproc_t)xdr_authgssapi_init_arg, &call_arg);`)
+Patch30: krb5-1.20.1-CVE-2026-112321.patch
+# CVE-2024-37370
+Patch31: krb5-1.20.1-CVE-2024-37370.patch
+# CVE-2026-118380
+Patch32: krb5-1.20.1-CVE-2026-118380.patch
+# CVE-2026-71200
+Patch33: krb5-1.20.1-CVE-2026-71200.patch
 
 
 License: MIT
@@ -670,6 +692,20 @@ exit 0
 %{_libdir}/libkadm5srv_mit.so.*
 
 %changelog
+* Thu Nov 19 2026 pmp <packager@ciq.com> - 1.20.1-10.1
+- Fix CVE-2024-26462
+- Fix CVE-2026-112314
+- Fix CVE-2026-112320
+- Fix CVE-2026-112322
+- Fix CVE-2026-119079
+- Fix CVE-2026-107364
+- Fix CVE-2026-71199, CVE-2026-112323
+- Fix CVE-2026-112321
+- Fix CVE-2024-37370
+- Fix CVE-2026-118380
+- Fix CVE-2026-71200
+- Fix CVE-2024-37371
+
 * Tue Nov 11 2024 Pratham Patel <ppatel@ciq.com> - 1.20.1-10
 - Fix CVE-2024-3596
 
