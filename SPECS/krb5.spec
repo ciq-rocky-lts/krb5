@@ -12,7 +12,7 @@
 Summary: The Kerberos network authentication system
 Name: krb5
 Version: 1.15.1
-Release: 57%{?dist}
+Release: 57.1%{?dist}
 
 # - Maybe we should explode from the now-available-to-everybody tarball instead?
 # http://web.mit.edu/kerberos/dist/krb5/1.13/krb5-1.13.2-signed.tar
@@ -147,6 +147,31 @@ Patch234: Fix-integer-overflows-in-PAC-parsing.patch
 Patch235: Add-a-simple-DER-support-header.patch
 Patch236: CVE-2024-37370-37371-krb5-GSS-message-token-handling.patch
 Patch237: CVE-2024-3596.patch
+Patch238: CVE-2020-28196-Add-recursion-limit-for-ASN.1-indefinite-lengths.patch
+Patch239: CVE-2024-26458-2024-26461-Fix-two-unlikely-memory-leaks.patch
+Patch240: CVE-2025-24528-Prevent-overflow-when-calculating-ulog-block-size.patch
+Patch241: CVE-2026-107778-Avoid-null-dereference-in-krb5_rd_cred.patch
+Patch242: CVE-2026-71200-Prevent-null-dereference-in-PKINIT-CMS-processing.patch
+Patch243: CVE-2026-71199-Check-for-keyed-checksums-in-CAMMAC-verifiers.patch
+Patch244: CVE-2026-107364-Prevent-KDC-read-overrun-in-ASN.1-decoder.patch
+Patch245: CVE-2026-107884-Enforce-lockdown-bit-in-password-change-server.patch
+Patch246: CVE-2026-118380-Properly-verify-RPCSEC_GSS-call-arguments.patch
+Patch247: CVE-2026-112322-2026-112323-Disable-GSSRPC-AUTH_GSSAPI-flavor-by-default.patch
+Patch248: CVE-2026-112321-Free-call_arg-on-all-AUTH_GSSAPI-exit-paths.patch
+Patch249: CVE-2026-112320-Fix-RPC-leak-when-client-switches-from-RPCSEC_GSS.patch
+Patch250: CVE-2026-112319-Enforce-XDR-decode-size-limits.patch
+Patch251: CVE-2026-112316-Free-partial-tl-data-on-XDR-decode-failure.patch
+Patch252: CVE-2026-112315-Fix-leaks-when-decoding-GSS-buffers-in-libgssrpc.patch
+Patch253: CVE-2026-112314-Fix-leak-in-RPC-client-on-mismatched-ID.patch
+Patch254: CVE-2026-112318-Prevent-null-dereferences-in-kadmind-server-stubs.patch
+Patch255: CVE-2026-119079-Avoid-repeated-reallocation-when-decoding-ASN.1.patch
+Patch256: CVE-2026-112317-Fix-leak-on-error-in-krb5_ktkdb_get_entry.patch
+Patch257: CVE-2023-36054-Ensure-array-count-consistency-in-kadm5-RPC.patch
+Patch258: CVE-2026-11850-Prevent-read-overrun-in-libkdb-ldap.patch
+Patch259: CVE-2017-11462-Preserve-GSS-context-on-init-accept-failure.patch
+Patch260: CVE-2017-11462-Fix-SPNEGO-fallback-context-handling.patch
+Patch261: CVE-2024-3596-Avoid-buffer-overflow-encoding-RADIUS-attributes.patch
+Patch262: CVE-2024-3596-Fix-uninitialized-pointer-dereference-in-libkrad.patch
 
 License: MIT
 URL: http://web.mit.edu/kerberos/www/
@@ -426,6 +451,32 @@ ONLY by kerberos itself. Do not depend on this package.
 %patch234 -p1 -b .Fix-integer-overflows-in-PAC-parsing
 %patch235 -p1 -b .Add-a-simple-DER-support-header.patch
 %patch236 -p1 -b .CVE-2024-37370-37371-krb5-GSS-message-token-handling
+%patch237 -p1 -b .CVE-2024-3596
+%patch238 -p1 -b .CVE-2020-28196-Add-recursion-limit-for-ASN.1-indefinite-lengths
+%patch239 -p1 -b .CVE-2024-26458-2024-26461-Fix-two-unlikely-memory-leaks
+%patch240 -p1 -b .CVE-2025-24528-Prevent-overflow-when-calculating-ulog-block-size
+%patch241 -p1 -b .CVE-2026-107778-Avoid-null-dereference-in-krb5_rd_cred
+%patch242 -p1 -b .CVE-2026-71200-Prevent-null-dereference-in-PKINIT-CMS-processing
+%patch243 -p1 -b .CVE-2026-71199-Check-for-keyed-checksums-in-CAMMAC-verifiers
+%patch244 -p1 -b .CVE-2026-107364-Prevent-KDC-read-overrun-in-ASN.1-decoder
+%patch245 -p1 -b .CVE-2026-107884-Enforce-lockdown-bit-in-password-change-server
+%patch246 -p1 -b .CVE-2026-118380-Properly-verify-RPCSEC_GSS-call-arguments
+%patch247 -p1 -b .CVE-2026-112322-2026-112323-Disable-GSSRPC-AUTH_GSSAPI-flavor-by-default
+%patch248 -p1 -b .CVE-2026-112321-Free-call_arg-on-all-AUTH_GSSAPI-exit-paths
+%patch249 -p1 -b .CVE-2026-112320-Fix-RPC-leak-when-client-switches-from-RPCSEC_GSS
+%patch250 -p1 -b .CVE-2026-112319-Enforce-XDR-decode-size-limits
+%patch251 -p1 -b .CVE-2026-112316-Free-partial-tl-data-on-XDR-decode-failure
+%patch252 -p1 -b .CVE-2026-112315-Fix-leaks-when-decoding-GSS-buffers-in-libgssrpc
+%patch253 -p1 -b .CVE-2026-112314-Fix-leak-in-RPC-client-on-mismatched-ID
+%patch254 -p1 -b .CVE-2026-112318-Prevent-null-dereferences-in-kadmind-server-stubs
+%patch255 -p1 -b .CVE-2026-119079-Avoid-repeated-reallocation-when-decoding-ASN.1
+%patch256 -p1 -b .CVE-2026-112317-Fix-leak-on-error-in-krb5_ktkdb_get_entry
+%patch257 -p1 -b .CVE-2023-36054-Ensure-array-count-consistency-in-kadm5-RPC
+%patch258 -p1 -b .CVE-2026-11850-Prevent-read-overrun-in-libkdb-ldap
+%patch259 -p1 -b .CVE-2017-11462-Preserve-GSS-context-on-init-accept-failure
+%patch260 -p1 -b .CVE-2017-11462-Fix-SPNEGO-fallback-context-handling
+%patch261 -p1 -b .CVE-2024-3596-Avoid-buffer-overflow-encoding-RADIUS-attributes
+%patch262 -p1 -b .CVE-2024-3596-Fix-uninitialized-pointer-dereference-in-libkrad
 
 ln NOTICE LICENSE
 
@@ -575,7 +626,9 @@ LD_PRELOAD=`pwd`/noport.so:`pwd`/nss_wrapper/build/src/libnss_wrapper.so:`pwd`/s
 # give us a revoked session keyring, so run affected tests with a new one.
 make -C src runenv.py
 : make -C src check TMPDIR=%{_tmppath}
-keyctl session - make -C src/lib check TMPDIR=%{_tmppath} OFFLINE=yes
+# The AUTH_GSSAPI RPC flavor is disabled by default (CVE-2026-112322/112323
+# patch); the lib/rpc unit tests still use it, so re-enable it for them.
+GSSRPC_ALLOW_AUTH_GSSAPI=1 keyctl session - make -C src/lib check TMPDIR=%{_tmppath} OFFLINE=yes
 make -C src/kdc check TMPDIR=%{_tmppath}
 keyctl session - make -C src/appl check TMPDIR=%{_tmppath}
 make -C src/clients check TMPDIR=%{_tmppath}
@@ -933,6 +986,35 @@ exit 0
 %{_libdir}/libkadm5srv_mit.so.*
 
 %changelog
+* Fri Dec 11 2026 Jeff Uphoff <juphoff@ciq.com> - 1.15.1-57.1
+- Apply the CVE-2024-3596 RADIUS fix (Patch237), declared but never applied in 1.15.1-57 (CVE-2024-3596)
+- Add the upstream follow-ups to the libkrad RADIUS fix: attribute-size
+  overflow check and request-decode pointer use (CVE-2024-3596)
+- Add recursion limit for ASN.1 indefinite lengths (CVE-2020-28196)
+- Fix two unlikely memory leaks (CVE-2024-26458, CVE-2024-26461)
+- Prevent overflow when calculating ulog block size (CVE-2025-24528)
+- Avoid null dereference in krb5_rd_cred() (CVE-2026-107778)
+- Prevent null dereference in PKINIT CMS processing (CVE-2026-71200)
+- Check for keyed checksums in CAMMAC verifiers (CVE-2026-71199)
+- Prevent KDC read overrun in ASN.1 decoder (CVE-2026-107364)
+- Enforce lockdown bit in password change server (CVE-2026-107884)
+- Properly verify RPCSEC_GSS call arguments (CVE-2026-118380)
+- Disable GSSRPC AUTH_GSSAPI flavor by default; set GSSRPC_ALLOW_AUTH_GSSAPI
+  in kadmind's environment to re-enable it (CVE-2026-112322, CVE-2026-112323)
+- Free call_arg on all AUTH_GSSAPI exit paths (CVE-2026-112321)
+- Fix RPC leak when client switches from RPCSEC_GSS (CVE-2026-112320)
+- Enforce XDR decode size limits (CVE-2026-112319)
+- Free partial tl-data on XDR decode failure (CVE-2026-112316)
+- Fix leaks when decoding GSS buffers in libgssrpc (CVE-2026-112315)
+- Fix leak in RPC client on mismatched ID (CVE-2026-112314)
+- Prevent null dereferences in kadmind server stubs (CVE-2026-112318)
+- Avoid repeated reallocation when decoding ASN.1 (CVE-2026-119079)
+- Fix leak on error in krb5_ktkdb_get_entry() (CVE-2026-112317)
+- Ensure array count consistency in kadm5 RPC (CVE-2023-36054)
+- Prevent read overrun in libkdb_ldap (CVE-2026-11850)
+- Preserve GSS context on init/accept failure, with the SPNEGO fallback
+  follow-up fix (CVE-2017-11462)
+
 * Wed Jan 08 2025 Matt Hink <mhink@ciq.com> - 1.15.1-57
 - Fix CVE-2024-3596
 
