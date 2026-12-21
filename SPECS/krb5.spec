@@ -18,7 +18,7 @@ Summary: The Kerberos network authentication system
 Name: krb5
 Version: 1.18.2
 # for prerelease, should be e.g., 0.% {prerelease}.1% { ?dist } (without spaces)
-Release: 16%{?dist}
+Release: 16.1%{?dist}
 
 # lookaside-cached sources; two downloads and a build artifact
 Source0: https://web.mit.edu/kerberos/dist/krb5/1.18/krb5-%{version}%{prerelease}.tar.gz
@@ -88,6 +88,8 @@ Patch142: Fix-KDC-null-deref-on-bad-encrypted-challenge.patch
 Patch143: Fix-KDC-null-deref-on-TGS-inner-body-null-server.patch
 Patch151: Fix-integer-overflows-in-PAC-parsing.patch
 Patch152: Generate-and-verify-message-MACs-in-libkrad.patch
+# CVE-2026-71200 - adapted from Rocky Linux: https://git.rockylinux.org/staging/rpms/krb5/-/raw/254ea1e7ab0befc12417b5bb75baa23834075051/SOURCES/0063-Prevent-null-dereference-in-PKINIT-CMS-processing.patch (context lines adapted to the target tree)
+Patch153: krb5-1.18.2-CVE-2026-71200.patch
 
 License: MIT
 URL: http://web.mit.edu/kerberos/www/
@@ -698,6 +700,9 @@ exit 0
 %{_libdir}/libkadm5srv_mit.so.*
 
 %changelog
+* Wed Nov 25 2026 pmp <packager@ciq.com> - 1.18.2-16.1
+- Fix CVE-2026-71200
+
 * Tue Nov 11 2024 Pratham Patel <ppatel@ciq.com> - 1.18.2-16
 - Fix CVE-2024-3596
 
