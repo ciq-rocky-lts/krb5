@@ -38,7 +38,7 @@
 Summary: The Kerberos network authentication system
 Name: krb5
 Version: %{krb5_version}
-Release: %{krb5_release}.1%{?dist}
+Release: %{krb5_release}.2%{?dist}
 
 # rharwood has trust path to signing key and verifies on check-in
 Source0: https://web.mit.edu/kerberos/dist/krb5/%{krb5_version_major_minor}/krb5-%{krb5_version}%{?krb5_pre_release}.tar.gz
@@ -120,6 +120,26 @@ Patch50: krb5-1.21.3-CVE-2026-118380.patch
 Patch51: krb5-1.21.3-CVE-2026-107364.patch
 # CVE-2026-112321 - verbatim from github.com: https://github.com/krb5/krb5/commit/89ea06778fe893a8fdad483f7716fe8309521603.patch
 Patch52: krb5-1.21.3-CVE-2026-112321.patch
+# CVE-2026-107708 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/krb5/-/raw/imports/r10/krb5-1.21.3-11.el10_3.2/SOURCES/0051-Fix-error-handling-in-KDC-PAC-processing.patch
+Patch53: krb5-1.21.3-CVE-2026-107708.patch
+# CVE-2026-107778 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/krb5/-/raw/imports/r10/krb5-1.21.3-11.el10_3.2/SOURCES/0048-Avoid-null-dereference-in-krb5_rd_cred.patch
+Patch54: krb5-1.21.3-CVE-2026-107778.patch
+# CVE-2026-112319 - from Rocky Linux (first commit byte-identical, one downstream commit appended): https://git.rockylinux.org/staging/rpms/krb5/-/raw/imports/r10/krb5-1.21.3-11.el10_3.2/SOURCES/0079-Enforce-XDR-decode-size-limits.patch
+Patch55: krb5-1.21.3-CVE-2026-112319.patch
+# CVE-2026-112318 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/krb5/-/raw/imports/r10/krb5-1.21.3-11.el10_3.2/SOURCES/0088-Prevent-null-dereferences-in-kadmind-server-stubs.patch
+Patch56: krb5-1.21.3-CVE-2026-112318.patch
+# CVE-2026-112315 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/krb5/-/raw/imports/r10/krb5-1.21.3-11.el10_3.2/SOURCES/0081-Fix-leaks-when-decoding-GSS-buffers-in-libgssrpc.patch
+Patch57: krb5-1.21.3-fix-CVE-2026-112315.patch
+# CVE-2026-112316 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/krb5/-/raw/imports/r10/krb5-1.21.3-11.el10_3.2/SOURCES/0080-Free-partial-tl-data-on-XDR-decode-failure.patch
+Patch58: krb5-1.21.3-CVE-2026-112316.patch
+# CVE-2026-112317 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/krb5/-/raw/imports/r10/krb5-1.21.3-11.el10_3.2/SOURCES/0090-Fix-leak-on-error-in-krb5_ktkdb_get_entry.patch
+Patch59: krb5-1.21.3-CVE-2026-112317.patch
+# CVE-2026-107884 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/krb5/-/raw/imports/r10/krb5-1.21.3-11.el10_3.2/SOURCES/0071-Enforce-lockdown-bit-in-password-change-server.patch
+Patch60: krb5-1.21.3-CVE-2026-107884.patch
+# CVE-2026-111423 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/krb5/-/raw/imports/r10/krb5-1.21.3-11.el10_3.2/SOURCES/0072-Check-PAC-server-checksum-verification-result.patch
+Patch61: krb5-1.21.3-CVE-2026-111423.patch
+# CVE-2026-144715 - verbatim from github.com: https://github.com/krb5/krb5/commit/a9f9349f2f8080913d7f26db047754fbb7e7ec5b.patch
+Patch62: krb5-1.21.3-CVE-2026-144715.patch
 
 License: Brian-Gladman-2-Clause AND BSD-2-Clause AND (BSD-2-Clause OR GPL-2.0-or-later) AND BSD-2-Clause-first-lines AND BSD-3-Clause AND BSD-4-Clause AND CMU-Mach-nodoc AND FSFULLRWD AND HPND AND HPND-export2-US AND HPND-export-US AND HPND-export-US-acknowledgement AND HPND-export-US-modify AND ISC AND MIT AND MIT-CMU AND OLDAP-2.8 AND OpenVision
 URL: https://web.mit.edu/kerberos/www/
@@ -778,6 +798,18 @@ exit 0
 %{_datarootdir}/%{name}-tests/%{_arch}
 
 %changelog
+* Mon Dec 14 2026 pmp <packager@ciq.com> - 1.21.3-10.2
+- Fix CVE-2026-107708
+- Fix CVE-2026-107778
+- Fix CVE-2026-112319
+- Fix CVE-2026-112318
+- Fix CVE-2026-112315
+- Fix CVE-2026-112316
+- Fix CVE-2026-112317
+- Fix CVE-2026-107884
+- Fix CVE-2026-111423
+- Fix CVE-2026-144715
+
 * Sun Dec 06 2026 pmp <packager@ciq.com> - 1.21.3-10.1
 - Fix CVE-2026-112320
 - Fix CVE-2026-119079
