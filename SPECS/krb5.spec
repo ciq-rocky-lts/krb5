@@ -38,7 +38,7 @@
 Summary: The Kerberos network authentication system
 Name: krb5
 Version: %{krb5_version}
-Release: %{krb5_release}.1%{?dist}
+Release: %{krb5_release}.2%{?dist}
 
 # rharwood has trust path to signing key and verifies on check-in
 Source0: https://web.mit.edu/kerberos/dist/krb5/%{krb5_version_major_minor}/krb5-%{krb5_version}%{?krb5_pre_release}.tar.gz
@@ -123,6 +123,8 @@ Patch49: krb5-1.21.1-CVE-2026-118380.patch
 Patch50: krb5-1.21.1-CVE-2026-71199.patch
 # CVE-2026-71200 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/krb5/-/raw/254ea1e7ab0befc12417b5bb75baa23834075051/SOURCES/0063-Prevent-null-dereference-in-PKINIT-CMS-processing.patch
 Patch51: krb5-1.21.1-CVE-2026-71200.patch
+# CVE-2026-144715 - verbatim from github.com: https://github.com/krb5/krb5/commit/a9f9349f2f8080913d7f26db047754fbb7e7ec5b.patch
+Patch52: krb5-1.21.1-CVE-2026-144715.patch
 
 License: MIT
 URL: https://web.mit.edu/kerberos/www/
@@ -770,6 +772,9 @@ exit 0
 %{_datarootdir}/%{name}-tests/%{_arch}
 
 %changelog
+* Fri Dec 18 2026 pmp <packager@ciq.com> - 1.21.1-8.3.2
+- Fix CVE-2026-144715
+
 * Wed Nov 18 2026 pmp <packager@ciq.com> - 1.21.1-8.3.1
 - Fix CVE-2026-112314
 - Fix CVE-2026-112320
